@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <title>K-아이돌 입덕 가이드 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0d0d0d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 0;
+      gap: 32px;
+    }
+
+    /* ── 카드 공통 ── */
+    .card {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* 페이지 번호 뱃지 */
+    .page-badge {
+      position: absolute;
+      top: 36px;
+      right: 40px;
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+      z-index: 10;
+    }
+
+    /* 장식 원 */
+    .deco { position: absolute; border-radius: 50%; }
+
+    /* ── 커버 카드 (0번) ── */
+    .card-cover {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      justify-content: center;
+      align-items: flex-start;
+      padding: 100px 88px;
+    }
+    .card-cover .deco-a {
+      width: 500px; height: 500px;
+      background: #e94560; opacity: 0.07;
+      top: -120px; right: -100px;
+    }
+    .card-cover .deco-b {
+      width: 260px; height: 260px;
+      background: #e94560; opacity: 0.05;
+      bottom: 80px; left: -60px;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 24px; font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 10px 24px;
+      border-radius: 4px;
+      margin-bottom: 40px;
+    }
+    .cover-headline {
+      font-size: 80px; font-weight: 900;
+      color: #ffffff; line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .cover-headline span { color: #e94560; }
+    .cover-sub {
+      font-size: 30px; font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+    .cover-groups {
+      margin-top: 60px;
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+    .cover-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.75);
+      font-size: 22px; font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 40px;
+    }
+
+    /* ── 그룹 카드 공통 ── */
+    .card-group {
+      flex-direction: column;
+    }
+
+    .group-header {
+      padding: 56px 72px 44px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .group-number {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      opacity: 0.55;
+    }
+
+    .group-name-en {
+      font-size: 22px; font-weight: 500;
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+      opacity: 0.6;
+    }
+
+    .group-name-ko {
+      font-size: 76px; font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .group-tags {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+
+    .group-tag {
+      font-size: 18px; font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 40px;
+    }
+
+    /* 구분선 */
+    .group-divider-line {
+      height: 2px;
+      margin: 0 72px;
+      flex-shrink: 0;
+    }
+
+    /* 본문 */
+    .group-body {
+      flex: 1;
+      padding: 44px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .desc-label {
+      font-size: 16px; font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+      opacity: 0.45;
+    }
+
+    .desc-text {
+      font-size: 30px; font-weight: 500;
+      line-height: 1.65;
+      color: #1a1a1a;
+      letter-spacing: -0.01em;
+    }
+
+    .stat-box {
+      border-radius: 16px;
+      padding: 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-label {
+      font-size: 16px; font-weight: 700;
+      letter-spacing: 0.1em;
+      opacity: 0.5;
+    }
+
+    .stat-text {
+      font-size: 24px; font-weight: 700;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+
+    /* 하단 포인트 바 */
+    .group-footer {
+      padding: 28px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .point-text {
+      font-size: 26px; font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .point-text span { opacity: 0.65; font-weight: 400; }
+
+    /* ══════════════════════════════
+       그룹별 컬러 테마
+    ══════════════════════════════ */
+
+    /* 아이브 — 하늘색 */
+    .theme-ive .group-header { background: linear-gradient(135deg, #0369a1, #082f49); color: #fff; }
+    .theme-ive .group-number { color: #fff; }
+    .theme-ive .group-name-en { color: #fff; }
+    .theme-ive .group-name-ko { color: #fff; }
+    .theme-ive .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-ive .group-divider-line { background: linear-gradient(90deg, #0ea5e9, #7dd3fc); }
+    .theme-ive .stat-box { background: #f0f9ff; }
+    .theme-ive .stat-label { color: #0ea5e9; }
+    .theme-ive .stat-text { color: #0369a1; }
+    .theme-ive .group-footer { background: #0369a1; }
+
+    /* 에스파 — 다크그린 */
+    .theme-aespa .group-header { background: linear-gradient(135deg, #0d3b2e, #061f17); color: #fff; }
+    .theme-aespa .group-number { color: #fff; }
+    .theme-aespa .group-name-en { color: #fff; }
+    .theme-aespa .group-name-ko { color: #fff; }
+    .theme-aespa .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-aespa .group-divider-line { background: linear-gradient(90deg, #059669, #34d399); }
+    .theme-aespa .stat-box { background: #ecfdf5; }
+    .theme-aespa .stat-label { color: #059669; }
+    .theme-aespa .stat-text { color: #0d3b2e; }
+    .theme-aespa .group-footer { background: #0d3b2e; }
+
+    /* 르세라핌 — 버건디 */
+    .theme-lsf .group-header { background: linear-gradient(135deg, #7f1d1d, #450a0a); color: #fff; }
+    .theme-lsf .group-number { color: #fff; }
+    .theme-lsf .group-name-en { color: #fff; }
+    .theme-lsf .group-name-ko { color: #fff; }
+    .theme-lsf .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-lsf .group-divider-line { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .theme-lsf .stat-box { background: #fff5f5; }
+    .theme-lsf .stat-label { color: #dc2626; }
+    .theme-lsf .stat-text { color: #7f1d1d; }
+    .theme-lsf .group-footer { background: #7f1d1d; }
+
+    /* 키키 — 네이비블루 */
+    .theme-kiii .group-header { background: linear-gradient(135deg, #1e3a5f, #0c1f35); color: #fff; }
+    .theme-kiii .group-number { color: #fff; }
+    .theme-kiii .group-name-en { color: #fff; }
+    .theme-kiii .group-name-ko { color: #fff; }
+    .theme-kiii .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-kiii .group-divider-line { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .theme-kiii .stat-box { background: #eff6ff; }
+    .theme-kiii .stat-label { color: #2563eb; }
+    .theme-kiii .stat-text { color: #1e3a5f; }
+    .theme-kiii .group-footer { background: #1e3a5f; }
+
+    /* 하츠투하츠 — 로즈 */
+    .theme-h2h .group-header { background: linear-gradient(135deg, #831843, #4a0a27); color: #fff; }
+    .theme-h2h .group-number { color: #fff; }
+    .theme-h2h .group-name-en { color: #fff; }
+    .theme-h2h .group-name-ko { color: #fff; }
+    .theme-h2h .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-h2h .group-divider-line { background: linear-gradient(90deg, #db2777, #f9a8d4); }
+    .theme-h2h .stat-box { background: #fdf2f8; }
+    .theme-h2h .stat-label { color: #db2777; }
+    .theme-h2h .stat-text { color: #831843; }
+    .theme-h2h .group-footer { background: #831843; }
+
+    /* 엔믹스 — 다크오렌지 */
+    .theme-nmixx .group-header { background: linear-gradient(135deg, #7c2d12, #3f1006); color: #fff; }
+    .theme-nmixx .group-number { color: #fff; }
+    .theme-nmixx .group-name-en { color: #fff; }
+    .theme-nmixx .group-name-ko { color: #fff; }
+    .theme-nmixx .group-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .theme-nmixx .group-divider-line { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .theme-nmixx .stat-box { background: #fff7ed; }
+    .theme-nmixx .stat-label { color: #ea580c; }
+    .theme-nmixx .stat-text { color: #7c2d12; }
+    .theme-nmixx .group-footer { background: #7c2d12; }
+
+    /* ── 모바일 반응형 ── */
+    @media (max-width: 1100px) {
+      body { background: #ffffff; padding: 0; gap: 0; }
+
+      .card {
+        width: 100vw;
+        height: auto;
+        min-height: 100svh;
+      }
+
+      .page-badge { font-size: 13px; top: 20px; right: 20px; }
+
+      /* 커버 */
+      .card-cover { padding: 60px 28px; }
+      .cover-tag { font-size: 13px; padding: 7px 16px; margin-bottom: 24px; }
+      .cover-headline { font-size: 42px; margin-bottom: 16px; }
+      .cover-sub { font-size: 17px; }
+      .cover-groups { margin-top: 36px; gap: 10px; }
+      .cover-pill { font-size: 14px; padding: 7px 16px; }
+      .deco-a { width: 260px; height: 260px; top: -60px; right: -50px; }
+      .deco-b { width: 140px; height: 140px; }
+
+      /* 그룹 카드 */
+      .group-header { padding: 40px 28px 32px; }
+      .group-number { font-size: 13px; margin-bottom: 10px; }
+      .group-name-en { font-size: 14px; margin-bottom: 4px; }
+      .group-name-ko { font-size: 48px; margin-bottom: 14px; }
+      .group-tag { font-size: 12px; padding: 5px 12px; }
+
+      .group-divider-line { margin: 0 28px; }
+
+      .group-body { padding: 28px 28px; }
+      .desc-label { font-size: 12px; margin-bottom: 10px; }
+      .desc-text { font-size: 18px; }
+
+      .stat-box { padding: 20px 24px; gap: 8px; }
+      .stat-label { font-size: 12px; }
+      .stat-text { font-size: 16px; }
+
+      .group-footer { padding: 22px 28px; }
+      .point-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ 커버 ══ -->
+  <div class="card card-cover">
+    <div class="deco deco-a"></div>
+    <div class="deco deco-b"></div>
+    <div class="page-badge">1 / 7</div>
+    <div class="cover-tag">2026 입덕 가이드</div>
+    <div class="cover-headline">지금 가장 핫한<br><span>K-아이돌</span>은?</div>
+    <div class="cover-sub">이 6팀만 알면 됩니다<br>당신의 취향을 찾아보세요</div>
+    <div class="cover-groups">
+      <div class="cover-pill">아이브</div>
+      <div class="cover-pill">에스파</div>
+      <div class="cover-pill">르세라핌</div>
+      <div class="cover-pill">키키</div>
+      <div class="cover-pill">하츠투하츠</div>
+      <div class="cover-pill">엔믹스</div>
+    </div>
+  </div>
+
+  <!-- ══ 01 아이브 ══ -->
+  <div class="card card-group theme-ive">
+    <div class="page-badge">2 / 7</div>
+    <div class="group-header">
+      <div class="group-number">01</div>
+      <div class="group-name-en">IVE</div>
+      <div class="group-name-ko">아이브</div>
+      <div class="group-tags">
+        <span class="group-tag"># 당당함</span>
+        <span class="group-tag"># 주체적 가사</span>
+        <span class="group-tag"># 차트 킬러</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          "나는 나" 식의 당당하고 주체적인 가사로<br>
+          전 세대의 공감을 끌어낸다.<br>
+          데뷔부터 지금까지 국내 차트<br>
+          퍼펙트올킬의 단골손님.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          Bang Bang — 빌보드 글로벌 38위<br>
+          빌보드 평론가 "새로운 시대를 연 앨범" 극찬<br>
+          2026년 퍼펙트올킬 달성
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>세련된 팝 · 강렬한 자기선언</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+  <!-- ══ 02 에스파 ══ -->
+  <div class="card card-group theme-aespa">
+    <div class="page-badge">3 / 7</div>
+    <div class="group-header">
+      <div class="group-number">02</div>
+      <div class="group-name-en">AESPA</div>
+      <div class="group-name-ko">에스파</div>
+      <div class="group-tags">
+        <span class="group-tag"># 세계관</span>
+        <span class="group-tag"># 퍼포먼스</span>
+        <span class="group-tag"># 글로벌</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          '광야'로 대표되는 독특한 세계관과<br>
+          압도적인 퍼포먼스의 조합.<br>
+          한 번 빠지면 세계관 탐구가<br>
+          멈추지 않는 그룹.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          빌보드 Women in Music '올해의 그룹' 선정<br>
+          빌보드 글로벌 200 5위<br>
+          유튜브 구독자 820만
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>강렬한 세계관 · 실험적 사운드</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+  <!-- ══ 03 르세라핌 ══ -->
+  <div class="card card-group theme-lsf">
+    <div class="page-badge">4 / 7</div>
+    <div class="group-header">
+      <div class="group-number">03</div>
+      <div class="group-name-en">LE SSERAFIM</div>
+      <div class="group-name-ko">르세라핌</div>
+      <div class="group-tags">
+        <span class="group-tag"># 퍼포먼스</span>
+        <span class="group-tag"># 스포티</span>
+        <span class="group-tag"># 롱런</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          4세대 걸그룹 중 퍼포먼스 최강자.<br>
+          멤버 개성이 뚜렷해 최애 찾기 쉽고,<br>
+          글로벌 차트에서 꾸준히 롱런하는<br>
+          안정적인 인기를 자랑한다.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          SPAGHETTI 빌보드 핫100 50위 달성<br>
+          빌보드 글로벌 20주 연속 차트인<br>
+          MV 1억뷰 9편 · Spotify 2억 스트리밍
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>파워 퍼포먼스 · 스포티 에너지</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+  <!-- ══ 04 키키 ══ -->
+  <div class="card card-group theme-kiii">
+    <div class="page-badge">5 / 7</div>
+    <div class="group-header">
+      <div class="group-number">04</div>
+      <div class="group-name-en">KiiiKiii</div>
+      <div class="group-name-ko">키키</div>
+      <div class="group-tags">
+        <span class="group-tag"># 보컬파워</span>
+        <span class="group-tag"># 국내파</span>
+        <span class="group-tag"># 신인</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          전원 한국인 멤버, 저음부터 고음까지<br>
+          드라마틱한 보컬 레인지가 강점.<br>
+          데뷔 1년 만에 멜론 1위를 찍은<br>
+          2026년 가장 주목받는 신인.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          2026 멜론 TOP100 1위 달성 (데뷔 352일)<br>
+          유튜브 누적 조회수 1억 6,680만뷰<br>
+          신인 브랜드평판 3위
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>드라마틱 보컬 · 한국적 감성</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+  <!-- ══ 05 하츠투하츠 ══ -->
+  <div class="card card-group theme-h2h">
+    <div class="page-badge">6 / 7</div>
+    <div class="group-header">
+      <div class="group-number">05</div>
+      <div class="group-name-en">Hearts2Hearts</div>
+      <div class="group-name-ko">하츠투하츠</div>
+      <div class="group-tags">
+        <span class="group-tag"># 칼군무</span>
+        <span class="group-tag"># 화음</span>
+        <span class="group-tag"># SM신예</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          SM 엔터의 8인조 신예.<br>
+          사소한 디테일까지 맞춘 정밀한 군무와<br>
+          멤버 간 완벽한 화음 조화가 특징.<br>
+          가요 관계자 선정 2026 기대 신인 1위.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          The Chase MV 한국·인도네시아 유튜브 트렌딩 1위<br>
+          Spotify 1억 스트리밍 달성<br>
+          가요 관계자 선정 2026 기대 신인 1위
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>청량 팝 · 정밀 퍼포먼스</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+  <!-- ══ 06 엔믹스 ══ -->
+  <div class="card card-group theme-nmixx">
+    <div class="page-badge">7 / 7</div>
+    <div class="group-header">
+      <div class="group-number">06</div>
+      <div class="group-name-en">NMIXX</div>
+      <div class="group-name-ko">엔믹스</div>
+      <div class="group-tags">
+        <span class="group-tag"># 장르파괴</span>
+        <span class="group-tag"># 라이브</span>
+        <span class="group-tag"># 월드투어</span>
+      </div>
+    </div>
+    <div class="group-divider-line"></div>
+    <div class="group-body">
+      <div>
+        <div class="desc-label">입덕 포인트</div>
+        <div class="desc-text">
+          한 곡 안에서 여러 장르를 넘나드는<br>
+          'MIXX POP'의 창시자.<br>
+          모든 무대를 라이브로 소화하는<br>
+          동세대 최상위 실력파 그룹.
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">📊 주요 성과</div>
+        <div class="stat-text">
+          첫 월드투어 11개 도시 전석 매진<br>
+          NPR Music 유튜브 역대 첫 K-POP 그룹<br>
+          음악평론가 테드 지오이아 추천
+        </div>
+      </div>
+    </div>
+    <div class="group-footer">
+      <div class="point-text">스타일: <span>장르 초월 · 압도적 라이브</span></div>
+      <div class="point-text">🎵</div>
+    </div>
+  </div>
+
+</body>
+</html>

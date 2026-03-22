@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <title>카드뉴스 아카이브</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0d0d0d;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* 헤더 */
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      padding: 60px 48px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .header-tag {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* 카운트 바 */
+    .count-bar {
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .count-bar span {
+      color: #e94560;
+      font-weight: 700;
+    }
+
+    /* 그리드 */
+    main {
+      padding: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    /* 카드 */
+    .topic-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(233,69,96,0.5);
+    }
+
+    .card-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+    }
+
+    .card-pages {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(0,0,0,0.5);
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .card-info {
+      padding: 22px 24px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(233,69,96,0.12);
+      color: #e94560;
+      border: 1px solid rgba(233,69,96,0.2);
+    }
+
+    .card-links {
+      display: flex;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-primary {
+      background: #e94560;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #c73650; }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.7);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+    /* 모바일 */
+    @media (max-width: 640px) {
+      header { padding: 40px 24px 32px; }
+      header h1 { font-size: 28px; }
+      .count-bar { padding: 16px 24px; }
+      main { padding: 24px; grid-template-columns: 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-tag">CARDNEWS ARCHIVE</div>
+    <h1>카드뉴스 아카이브</h1>
+    <p>제작된 카드뉴스를 주제별로 모아봤습니다</p>
+  </header>
+
+  <div class="count-bar">
+    총 <span id="count">0</span>개의 카드뉴스
+  </div>
+
+  <main id="grid">
+
+    <!-- ── K-아이돌 입덕 가이드 ── -->
+    <div class="topic-card">
+      <div class="card-thumb" style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+        🎵
+        <div class="card-pages">7 페이지</div>
+      </div>
+      <div class="card-info">
+        <div class="card-date">2026. 03. 22</div>
+        <div class="card-title">지금 가장 핫한 K-아이돌은?</div>
+        <div class="card-desc">2026 입덕 가이드, 이 6팀만 알면 됩니다. 아이브·에스파·르세라핌·키키·하츠투하츠·엔믹스</div>
+        <div class="card-tags">
+          <span class="card-tag">#케이팝</span>
+          <span class="card-tag">#아이돌</span>
+          <span class="card-tag">#입덕가이드</span>
+          <span class="card-tag">#2026</span>
+        </div>
+      </div>
+      <div class="card-links">
+        <a href="K-아이돌-입덕가이드/cardnews.html" class="btn btn-primary">카드뉴스 보기</a>
+        <a href="K-아이돌-입덕가이드/hashtags.md" class="btn btn-secondary">해시태그</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // 카드 수 자동 카운트
+    document.getElementById('count').textContent =
+      document.querySelectorAll('.topic-card').length;
+  </script>
+
+</body>
+</html>
